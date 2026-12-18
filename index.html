@@ -47,16 +47,17 @@
             background-color: #060606 !important;
             color: #cccccc !important;
         }
+        /* прижимаем весь терминал влево и вверх */
         #initial-screen {
-            justify-content: center !important;
-            align-items: center !important;
-            padding: 20px !important;
+            justify-content: flex-start !important;
+            align-items: flex-start !important;
+            padding: 36px 40px !important;
         }
-        /* компактный топ-бар без растягивания на весь экран */
+        /* кнопки настроек убираем в правый верхний угол */
         header.absolute {
-            top: 16px !important;
-            left: 16px !important;
-            right: auto !important;
+            top: 24px !important;
+            right: 28px !important;
+            left: auto !important;
             width: auto !important;
             background: transparent !important;
             border: none !important;
@@ -74,10 +75,9 @@
             border-color: #33ff66 !important;
             color: #33ff66 !important;
         }
-        /* весь главный экран как чистый текстовый вывод */
         .cli-wrapper {
             width: 100%;
-            max-width: 580px;
+            max-width: 680px;
             text-align: left;
             font-size: 14px;
             line-height: 1.65;
@@ -99,10 +99,8 @@
         @keyframes blink {
             50% { opacity: 0; }
         }
-        /* кнопка запуска - просто текстовая команда */
         #pslogo {
-            width: 100% !important;
-            max-width: 580px !important;
+            width: auto !important;
             text-align: left !important;
             margin-top: 14px !important;
             padding: 0 !important;
@@ -111,7 +109,7 @@
             outline: none !important;
         }
         #ps-logo-container {
-            width: 100% !important;
+            width: auto !important;
             height: auto !important;
             padding: 4px 0 !important;
             background: transparent !important;
@@ -126,10 +124,8 @@
             background: #33ff66 !important;
             color: #060606 !important;
         }
-        /* убираем все коробки вокруг выбора HEN */
         #choosejb-initial {
-            width: 100% !important;
-            max-width: 580px !important;
+            width: auto !important;
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -174,7 +170,6 @@
         }
         .compatibilityMessage {
             width: 100%;
-            max-width: 580px;
             text-align: left;
             margin-top: 10px;
         }
@@ -183,7 +178,6 @@
             color: #555555 !important;
             margin: 2px 0 !important;
         }
-        /* нижняя панель логов */
         #exploit-status-panel, #payloadsSection, #default-tab-content, .tabs, #tools, #homebrew, #linux, #advanced, #custom {
             background-color: #080808 !important;
             border: 1px solid #1f1f1f !important;
@@ -229,7 +223,6 @@
                     '<span style="color:#33ff66;font-size:15px;padding:2px 4px;">neko0x@orbis:~$ ./inject.sh --auto <span class="cli-cursor"></span></span>';
             }
 
-            // перерисовываем радиокнопки в консольные [ * ] / [   ]
             function renderCliRadios() {
                 var radios = document.querySelectorAll('#choosejb-initial input[type="radio"]');
                 radios.forEach(function (r) {
