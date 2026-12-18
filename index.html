@@ -23,7 +23,6 @@
         var rtlLangs = ["ar", "fa"];
         document.dir = rtlLangs.indexOf(localStorage.getItem('language')) !== -1 ? "rtl" : "ltr";
 
-        // redirect to http for local bin loader
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
         var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
         var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
@@ -38,94 +37,61 @@
         }
     </script>
 
-    <!-- linux tty theme -->
+    <!-- pure cli theme -->
     <style>
         * {
             font-family: 'Courier New', Courier, monospace !important;
             border-radius: 0 !important;
         }
         body, #exploit-main-screen {
-            background-color: #080808 !important;
-            color: #d4d4d4 !important;
+            background-color: #060606 !important;
+            color: #cccccc !important;
         }
         #initial-screen {
             justify-content: center !important;
             align-items: center !important;
             padding: 20px !important;
         }
-        /* верхний бар */
+        /* компактный топ-бар без растягивания на весь экран */
         header.absolute {
             top: 16px !important;
             left: 16px !important;
-            background: #0c0c0c !important;
-            border: 1px solid #262626 !important;
-            padding: 4px !important;
+            right: auto !important;
+            width: auto !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            display: flex !important;
+            gap: 8px !important;
         }
         header button {
             background: transparent !important;
-            color: #a3a3a3 !important;
+            border: 1px solid #222222 !important;
+            color: #777777 !important;
+            padding: 6px 10px !important;
         }
         header button:hover {
-            background: #1a1a1a !important;
+            border-color: #33ff66 !important;
             color: #33ff66 !important;
         }
-        /* убираем круглый пузырь вокруг кнопки запуска, делаем консольную команду */
-        #pslogo {
-            width: 100% !important;
-            max-width: 640px !important;
-            margin-top: 12px !important;
-            outline: none !important;
-        }
-        #ps-logo-container {
-            width: 100% !important;
-            height: auto !important;
-            padding: 14px 18px !important;
-            background: #0d0d0d !important;
-            border: 1px solid #33ff66 !important;
-            box-shadow: none !important;
-            transform: none !important;
-            display: flex !important;
-            flex-direction: row !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-        }
-        #ps-logo-container:hover {
-            background: #33ff66 !important;
-        }
-        #ps-logo-container:hover span {
-            color: #080808 !important;
-        }
-        /* окно терминала вокруг центрального блока */
-        .tty-window {
+        /* весь главный экран как чистый текстовый вывод */
+        .cli-wrapper {
             width: 100%;
-            max-width: 640px;
-            background: #0c0c0c;
-            border: 1px solid #333333;
-            margin-bottom: 12px;
-        }
-        .tty-titlebar {
-            background: #171717;
-            border-bottom: 1px solid #333333;
-            padding: 6px 12px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: #888888;
-        }
-        .tty-body {
-            padding: 14px 16px;
+            max-width: 580px;
             text-align: left;
-            font-size: 13px;
-            line-height: 1.5;
-            color: #a3a3a3;
+            font-size: 14px;
+            line-height: 1.65;
         }
-        .tty-green {
+        .cli-green {
             color: #33ff66;
         }
-        .tty-cursor {
+        .cli-dim {
+            color: #666666;
+        }
+        .cli-cursor {
             display: inline-block;
             width: 8px;
-            height: 14px;
+            height: 15px;
             background: #33ff66;
             vertical-align: middle;
             animation: blink 1s step-end infinite;
@@ -133,58 +99,109 @@
         @keyframes blink {
             50% { opacity: 0; }
         }
-        /* выбор HEN в стиле консольных флагов */
+        /* кнопка запуска - просто текстовая команда */
+        #pslogo {
+            width: 100% !important;
+            max-width: 580px !important;
+            text-align: left !important;
+            margin-top: 14px !important;
+            padding: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            outline: none !important;
+        }
+        #ps-logo-container {
+            width: 100% !important;
+            height: auto !important;
+            padding: 4px 0 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            transform: none !important;
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+        }
+        #ps-logo-container:hover span {
+            background: #33ff66 !important;
+            color: #060606 !important;
+        }
+        /* убираем все коробки вокруг выбора HEN */
         #choosejb-initial {
             width: 100% !important;
-            max-width: 640px !important;
-            background: #0c0c0c !important;
-            border: 1px solid #333333 !important;
+            max-width: 580px !important;
+            background: transparent !important;
+            border: none !important;
             box-shadow: none !important;
-            padding: 14px 16px !important;
+            padding: 0 !important;
+            margin-top: 16px !important;
             text-align: left !important;
-            margin-top: 12px !important;
         }
         #choosejb-initial h3 {
-            font-size: 13px !important;
-            font-weight: normal !important;
-            color: #888888 !important;
-            margin-bottom: 10px !important;
+            display: none !important;
+        }
+        #choosejb-initial > div {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+            gap: 20px !important;
         }
         #choosejb-initial label {
-            background: #080808 !important;
-            border: 1px solid #262626 !important;
-            padding: 6px 12px !important;
-        }
-        #choosejb-initial label:hover {
-            border-color: #33ff66 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: auto !important;
         }
         #choosejb-initial input[type="radio"] {
-            accent-color: #33ff66 !important;
+            display: none !important;
         }
-        #exploit-status-panel, #payloadsSection, #default-tab-content, .tabs, #tools, #homebrew, #linux, #advanced, #custom {
-            background-color: #0c0c0c !important;
-            border: 1px solid #333333 !important;
-            box-shadow: none !important;
+        .hen-cli-item {
+            font-size: 14px !important;
+            font-weight: normal !important;
+            color: #888888 !important;
+            cursor: pointer !important;
         }
-        #DebugConsole {
-            background-color: #050505 !important;
-            border: 1px solid #262626 !important;
+        .hen-cli-item:hover {
             color: #33ff66 !important;
         }
-        #exploitRun, .bg-blue-600 {
-            background-color: #0d0d0d !important;
-            border: 1px solid #33ff66 !important;
+        .hen-cli-active {
             color: #33ff66 !important;
-            font-weight: bold !important;
         }
-        #exploitRun:hover, .bg-blue-600:hover {
-            background-color: #33ff66 !important;
-            color: #080808 !important;
+        #click-to-start-text {
+            display: none !important;
+        }
+        .compatibilityMessage {
+            width: 100%;
+            max-width: 580px;
+            text-align: left;
+            margin-top: 10px;
         }
         .compatibilityMessage p {
             font-size: 13px !important;
-            color: #737373 !important;
-            margin: 4px 0 !important;
+            color: #555555 !important;
+            margin: 2px 0 !important;
+        }
+        /* нижняя панель логов */
+        #exploit-status-panel, #payloadsSection, #default-tab-content, .tabs, #tools, #homebrew, #linux, #advanced, #custom {
+            background-color: #080808 !important;
+            border: 1px solid #1f1f1f !important;
+            box-shadow: none !important;
+        }
+        #DebugConsole {
+            background-color: #040404 !important;
+            border: 1px solid #1f1f1f !important;
+            color: #33ff66 !important;
+        }
+        #exploitRun, .bg-blue-600 {
+            background-color: transparent !important;
+            border: 1px solid #33ff66 !important;
+            color: #33ff66 !important;
+        }
+        #exploitRun:hover, .bg-blue-600:hover {
+            background-color: #33ff66 !important;
+            color: #060606 !important;
         }
     </style>
     <script>
@@ -198,29 +215,41 @@
             var psBtn = document.getElementById('pslogo');
             var logoContainer = document.getElementById('ps-logo-container');
             if (logoContainer && psBtn) {
-                // вставляем окно терминала перед кнопкой
-                var tty = document.createElement('div');
-                tty.className = 'tty-window';
-                tty.innerHTML =
-                    '<div class="tty-titlebar"><span>root@neko0x: /usr/local/exploit</span><span>ttyv0</span></div>' +
-                    '<div class="tty-body">' +
-                    '<div><span class="tty-green">neko0x@orbis:~$</span> uname -a</div>' +
-                    '<div>OrbisOS 6.00-14.04 amd64 (slopkit + afterglow)</div>' +
-                    '<div style="margin-top:6px;"><span class="tty-green">neko0x@orbis:~$</span> cat /etc/motd</div>' +
-                    '<div>ready to inject payload. select target below and execute. <span class="tty-cursor"></span></div>' +
-                    '</div>';
-                psBtn.parentNode.insertBefore(tty, psBtn);
+                var cli = document.createElement('div');
+                cli.className = 'cli-wrapper';
+                cli.innerHTML =
+                    '<div class="cli-dim">neko0x ttyv0 (orbis-amd64)</div>' +
+                    '<div style="margin-top:8px;"><span class="cli-green">neko0x@orbis:~$</span> uname -sr</div>' +
+                    '<div>OrbisOS 6.00-14.04 (slopkit + afterglow)</div>' +
+                    '<div style="margin-top:8px;"><span class="cli-green">neko0x@orbis:~$</span> ls ./payloads/</div>' +
+                    '<div class="cli-dim">goldhen.bin  ps4hen.bin  nexhen.bin</div>';
+                psBtn.parentNode.insertBefore(cli, psBtn);
 
-                // заменяем круглую кнопку на консольную строку запуска
                 logoContainer.innerHTML =
-                    '<span style="color:#33ff66;font-weight:bold;font-size:15px;">&gt; ./inject_hen.sh --auto</span>' +
-                    '<span style="color:#33ff66;font-size:13px;">[EXECUTE]</span>';
+                    '<span style="color:#33ff66;font-size:15px;padding:2px 4px;">neko0x@orbis:~$ ./inject.sh --auto <span class="cli-cursor"></span></span>';
             }
 
-            var henTitle = document.querySelector('#choosejb-initial h3');
-            if (henTitle) {
-                henTitle.innerHTML = '<span style="color:#33ff66;">$</span> select payload target:';
+            // перерисовываем радиокнопки в консольные [ * ] / [   ]
+            function renderCliRadios() {
+                var radios = document.querySelectorAll('#choosejb-initial input[type="radio"]');
+                radios.forEach(function (r) {
+                    var span = r.parentElement.querySelector('span');
+                    if (!span) return;
+                    var name = r.value;
+                    if (r.checked) {
+                        span.textContent = '[ * ] ' + name;
+                        span.className = 'hen-cli-item hen-cli-active';
+                    } else {
+                        span.textContent = '[   ] ' + name;
+                        span.className = 'hen-cli-item';
+                    }
+                });
             }
+
+            setTimeout(renderCliRadios, 150);
+            document.querySelectorAll('#choosejb-initial input[type="radio"]').forEach(function (r) {
+                r.addEventListener('change', renderCliRadios);
+            });
         });
     </script>
 </head>
